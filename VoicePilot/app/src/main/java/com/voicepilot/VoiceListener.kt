@@ -28,6 +28,7 @@ class VoiceListener(private val context: Context, private val callback: VoiceLis
         recognizer = SpeechRecognizer.createSpeechRecognizer(context)
         recognizer!!.setRecognitionListener(object : RecognitionListener {
             override fun onBeginningOfSpeech() {}
+            override fun onRmsChanged(rms: Float) {}
             override fun onBufferReceived(buffer: ByteArray) {}
             override fun onEndOfSpeech() {}
             override fun onEvent(eventType: Int, params: Bundle?) {}

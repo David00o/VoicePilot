@@ -65,7 +65,8 @@ class PilotAccessibilityService : AccessibilityService() {
             val label = node.text?.takeIf { it.isNotEmpty() }
                 ?: node.contentDescription
                 ?: ""
-            val bounds = node.boundsInScreen
+            val bounds = android.graphics.Rect()
+            node.getBoundsInScreen(bounds)
             val cx = (bounds.left + bounds.right) / 2
             val cy = (bounds.top + bounds.bottom) / 2
             "[$index] $label ($cx,$cy)"
@@ -76,7 +77,8 @@ class PilotAccessibilityService : AccessibilityService() {
     fun tapNode(index: Int) {
         if (index in clickableEditableScrollableNodes.indices) {
             val node = clickableEditableScrollableNodes[index]
-            val bounds = node.boundsInScreen
+            val bounds = android.graphics.Rect()
+            node.getBoundsInScreen(bounds)
             val cx = (bounds.left + bounds.right) / 2
             val cy = (bounds.top + bounds.bottom) / 2
             performTap(cx, cy)
@@ -130,9 +132,10 @@ class PilotAccessibilityService : AccessibilityService() {
                     moveTo(width * 0.8f, height / 2f)
                     lineTo(width * 0.2f, height / 2f)
                 }
-                else -> // "right" or anything else
+                else -> { // "right" or anything else
                     moveTo(width * 0.2f, height / 2f)
                     lineTo(width * 0.8f, height / 2f)
+                }
             }
         }
 

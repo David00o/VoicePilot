@@ -39,8 +39,7 @@ class PilotAccessibilityService : AccessibilityService() {
     private fun collectNodes(node: AccessibilityNodeInfo) {
         val isClickable = node.isClickable
         // isEditable() is API 28+, so detect editable fields via class or ACTION_SET_TEXT for minSdk 26 safety.
-        val isEditable = node.className == "android.widget.EditText" ||
-            node.actions.contains(AccessibilityNodeInfo.ACTION_SET_TEXT)
+        val isEditable = node.isEditable || node.actionList.contains(AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_TEXT)
         val isScrollable = node.isScrollable
 
         if (isClickable || isEditable || isScrollable) {

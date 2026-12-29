@@ -45,7 +45,7 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
 
         prefs = getSharedPreferences("voicepilot_prefs", MODE_PRIVATE)
         selectedProvider = prefs.getString("provider", "NVIDIA NIM") ?: "NVIDIA NIM"
-        apiKey = prefs.getString("api_key", "")
+        apiKey = prefs.getString("api_key", "") ?: ""
 
         val service = PilotAccessibilityService.instance
         fastRouter = FastCommandRouter(this, service)
@@ -94,14 +94,14 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
                 ViewGroup.LayoutParams.MATCH_PARENT
             )
             setPadding(24, 24, 24, 24)
-            setBackgroundColor(0xFF121212) // dark gray
+            setBackgroundColor(0xFF121212.toInt()) // dark gray
         }
 
         // Title
         val title = TextView(this).apply {
             text = "VoicePilot"
             textSize = 28f
-            setTextColor(0xFFFFFFFF)
+            setTextColor(0xFFFFFFFF.toInt())
             gravity = Gravity.CENTER
             setPadding(0, 0, 0, 24)
         }
@@ -111,7 +111,7 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
         val providerLabel = TextView(this).apply {
             text = "LLM Provider"
             textSize = 16f
-            setTextColor(0xFFBBBBBB)
+            setTextColor(0xFFBBBBBB.toInt())
             setPadding(0, 0, 0, 8)
         }
         root.addView(providerLabel)
@@ -122,12 +122,12 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
         val rbNvidia = RadioButton(this).apply {
             text = "NVIDIA NIM"
             isChecked = selectedProvider == "NVIDIA NIM"
-            setTextColor(0xFFFFFFFF)
+            setTextColor(0xFFFFFFFF.toInt())
         }
         val rbOpenRouter = RadioButton(this).apply {
             text = "OpenRouter"
             isChecked = selectedProvider == "OpenRouter"
-            setTextColor(0xFFFFFFFF)
+            setTextColor(0xFFFFFFFF.toInt())
         }
         rbNvidia.setOnClickListener { selectedProvider = "NVIDIA NIM" }
         rbOpenRouter.setOnClickListener { selectedProvider = "OpenRouter" }
@@ -139,7 +139,7 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
         val keyLabel = TextView(this).apply {
             text = "API Key"
             textSize = 16f
-            setTextColor(0xFFBBBBBB)
+            setTextColor(0xFFBBBBBB.toInt())
             setPadding(0, 16, 0, 8)
         }
         root.addView(keyLabel)
@@ -148,9 +148,9 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
             hint = "Enter your API key"
             setText(apiKey)
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
-            setTextColor(0xFFFFFFFF)
-            setHintTextColor(0xFF888888)
-            setBackgroundColor(0xFF1E1E1E)
+            setTextColor(0xFFFFFFFF.toInt())
+            setHintTextColor(0xFF888888.toInt())
+            setBackgroundColor(0xFF1E1E1E.toInt())
             setPadding(12, 12, 12, 12)
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -161,8 +161,8 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
 
         val saveKeyButton = Button(this).apply {
             text = "Save API Key"
-            setTextColor(0xFFFFFFFF)
-            setBackgroundColor(0xFF3700B3)
+            setTextColor(0xFFFFFFFF.toInt())
+            setBackgroundColor(0xFF3700B3.toInt())
             setPadding(12, 12, 12, 12)
         }
         saveKeyButton.setOnClickListener {
@@ -182,8 +182,8 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
         // Accessibility settings button
         val accessibilityButton = Button(this).apply {
             text = "Open Accessibility Settings"
-            setTextColor(0xFFFFFFFF)
-            setBackgroundColor(0xFF03DAC6)
+            setTextColor(0xFFFFFFFF.toInt())
+            setBackgroundColor(0xFF03DAC6.toInt())
             setPadding(12, 12, 12, 12)
         }
         accessibilityButton.setOnClickListener {
@@ -195,7 +195,7 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
         statusText = TextView(this).apply {
             text = "Initializing..."
             textSize = 16f
-            setTextColor(0xFF03DAC6)
+            setTextColor(0xFF03DAC6.toInt())
             setPadding(0, 24, 0, 16)
         }
         root.addView(statusText)
@@ -204,8 +204,8 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
         micButton = Button(this).apply {
             text = "🎤 Hold/Tap Mic"
             textSize = 22f
-            setTextColor(0xFFFFFFFF)
-            setBackgroundColor(0xFFCF6679)
+            setTextColor(0xFFFFFFFF.toInt())
+            setBackgroundColor(0xFFCF6679.toInt())
             setPadding(24, 32, 24, 32)
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -229,13 +229,13 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
             voiceListener.startListening()
             isListening = true
             micButton.text = "🛑 Stop Listening"
-            micButton.setBackgroundColor(0xFF3700B3)
+            micButton.setBackgroundColor(0xFF3700B3.toInt())
             statusText.text = "Listening..."
         } else {
             voiceListener.stopListening()
             isListening = false
             micButton.text = "🎤 Hold/Tap Mic"
-            micButton.setBackgroundColor(0xFFCF6679)
+            micButton.setBackgroundColor(0xFFCF6679.toInt())
             statusText.text = "Stopped"
         }
     }
@@ -244,7 +244,7 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
     override fun onResult(text: String) {
         isListening = false
         micButton.text = "🎤 Hold/Tap Mic"
-        micButton.setBackgroundColor(0xFFCF6679)
+        micButton.setBackgroundColor(0xFFCF6679.toInt())
         statusText.text = "Heard: $text"
         runGoalLoop(text)
     }
@@ -252,7 +252,7 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
     override fun onError(error: String) {
         isListening = false
         micButton.text = "🎤 Hold/Tap Mic"
-        micButton.setBackgroundColor(0xFFCF6679)
+        micButton.setBackgroundColor(0xFFCF6679.toInt())
         statusText.text = "Speech error: $error"
     }
 

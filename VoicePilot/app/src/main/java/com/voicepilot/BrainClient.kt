@@ -2,10 +2,10 @@ package com.voicepilot
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import okhttp3.MediaType
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -32,7 +32,7 @@ class BrainClient(
     private val accessibilityService: PilotAccessibilityService?
 ) {
 
-    private val JSON = MediaType.Companion.get("application/json") ?: MediaType.parse("application/json")
+    private val JSON = "application/json; charset=utf-8".toMediaType()
 
     /**
      * Sends [goal] to the LLM along with [PilotAccessibilityService.getNodeListString()]
@@ -84,7 +84,7 @@ class BrainClient(
         ))
         json.put("temperature", 0.1)
         json.put("max_tokens", 200)
-        return RequestBody.create(json.toString(), JSON)
+        return json.toString().toRequestBody(JSON)
     }
 
     private fun parseResponse(body: String): BrainResponse {

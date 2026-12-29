@@ -74,6 +74,7 @@ class FastCommandRouter(
     }
 
     private fun goBack(): Boolean {
-        return accessibilityService?.pressBack() ?: false
+        accessibilityService?.pressBack()
+        return true
     }
 }

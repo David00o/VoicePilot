@@ -104,7 +104,9 @@ class PilotAccessibilityService : AccessibilityService() {
             val node = clickableEditableScrollableNodes[index]
             node.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
             try {
-                node.setText(text)
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+                    node.setText(text)
+                }
             } catch (e: Exception) {
                 // setText may be blocked on some platforms/actions; ignore silently for minimal build.
             }

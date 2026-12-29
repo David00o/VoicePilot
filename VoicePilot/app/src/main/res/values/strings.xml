@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">VoicePilot</string>
+    <string name="accessibility_service_description">VoicePilot accessibility service for UI automation.</string>
+</resources>

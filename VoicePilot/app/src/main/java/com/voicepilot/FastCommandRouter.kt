@@ -18,7 +18,7 @@ class FastCommandRouter(
     fun route(command: String): Boolean {
         val cmd = command.trim().lowercase()
         return when {
-            (cmd.startsWith("open ") && !rawCommand.lowercase().contains(" and ") && !rawCommand.lowercase().contains(" search ")) -> openApp(cmd.substringAfter("open ").trim())
+            (cmd.startsWith("open ") && !command.lowercase().contains(" and ") && !command.lowercase().contains(" search ")) -> openApp(cmd.substringAfter("open ").trim())
             cmd == "flashlight on" || cmd == "flashlight off" -> setFlashlight(cmd == "flashlight on")
             cmd == "go home" -> goHome()
             cmd == "go back" -> goBack()

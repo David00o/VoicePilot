@@ -334,7 +334,7 @@ class MainActivity : AppCompatActivity(), VoiceListenerCallback {
 
     override fun onDestroy() {
         voiceListener.destroy()
-        kotlinx.coroutines.cancel(coroutineScope)
+        coroutineScope.coroutineContext[kotlinx.coroutines.Job]?.cancel()
         super.onDestroy()
     }
 }

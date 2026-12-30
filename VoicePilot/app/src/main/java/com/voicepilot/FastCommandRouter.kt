@@ -34,7 +34,7 @@ class FastCommandRouter(
         val activities = pm.queryIntentActivities(intent, 0)
 
         for (info in activities) {
-            val label = info.loadLabel(pm)?.toString().lowercase() ?: ""
+            val label = info.loadLabel(pm)?.toString()?.lowercase() ?: ""
             val className = info.activityInfo?.name?.lowercase() ?: ""
             val packageName = info.activityInfo?.packageName ?: ""
 

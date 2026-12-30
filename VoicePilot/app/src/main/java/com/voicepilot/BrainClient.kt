@@ -84,12 +84,21 @@ class BrainClient(
             JSONObject().put("role", "user").put("content", prompt)
         ))
         json.put("temperature", 0.1)
-        json.put("max_tokens", 200)
+        json.put("max_tokens", 600)
         return json.toString().toRequestBody(JSON)
     }
 
     private fun parseResponse(body: String): BrainResponse {
-        val jsonStr = extractJsonObject(body)
+        val content = try {
+            JSONObject(body)
+                .getJSONArray("choices")
+                .getJSONObject(0)
+                .getJSONObject("message")
+                .getString("content")
+        } catch (e: Exception) {
+            return BrainResponse(action = BrainAction.UNKNOWN)
+        }
+        val jsonStr = extractJsonObject(content)
         return try {
             val obj = JSONObject(jsonStr)
             val action = when (obj.optString("action", "").lowercase()) {
